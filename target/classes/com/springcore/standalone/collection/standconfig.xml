@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+ <beans xmlns="http://www.springframework.org/schema/beans"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:context="http://www.springframework.org/schema/context"
+	xmlns:p="http://www.springframework.org/schema/p"
+    xmlns:util="http://www.springframework.org/schema/util"
+	
+	xsi:schemaLocation="http://www.springframework.org/schema/beans
+    http://www.springframework.org/schema/beans/spring-beans.xsd
+    http://www.springframework.org/schema/context
+    http://www.springframework.org/schema/context/spring-context.xsd
+     http://www.springframework.org/schema/util
+    http://www.springframework.org/schema/util/spring-util.xsd"> 
+    
+    <util:list list-class="java.util.LinkedList" id="mybestfriends">
+    <value>Nu</value>
+     <value>Ri</value>
+      <value>Chaku</value>
+       <value>su</value>
+    </util:list>
+    <util:map map-class ="java.util.TreeMap" id="fees">
+    <entry key="Science" value="200"/>
+        <entry key="Maths" value="300"/>
+        <entry key="Bio" value="300"/>
+        <entry key="Arts" value="400"/>
+    
+    </util:map>
+    
+<!--     Stand alone properties-->    
+	<util:properties id= "dbconfig">
+	<prop key="driver">com.mysql.jdbc.Driver</prop>
+	<prop key="username">Akshita</prop>
+	<prop key="password">ABC</prop>
+	<prop key="url">mysql:jdbc://localhost:3306/database</prop>
+	
+	
+	</util:properties>
+
+
+    <bean class="com.springcore.standalone.collection.Person" name ="person1">
+    <!-- <property name="friends">
+    <ref bean ="mybestfriends"/>
+    </property> -->
+    <property name ="friends" ref ="mybestfriends"/>
+    <property name="feeStructure" ref="fees"/>
+    <property name="prop" ref="dbconfig"/>
+    
+    </bean>
+ 
+ 	
+    </beans>
+    
